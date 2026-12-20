@@ -1,151 +1,130 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAX</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>SoundTag</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0d0d0d; /* Темный фон */
+            font-family: Arial, sans-serif;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            justify-content: center;
+            color: white;
+        }
 
-html, body {
-    height: 100%;
-}
+        /* Общий стиль кнопок */
+        button {
+            padding: 14px 28px;
+            font-size: 18px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 75%;
+            max-width: 280px;
+            background: #1f1f1f;
+            color: #ffffff;
+            box-shadow: 0 0 8px #4CAF50;
+            transition: 0.2s;
+        }
 
-body {
-    font-family: Arial, sans-serif;
-    background: url("https://image2url.com/r2/default/images/1768230730516-34cfb1cf-0520-4b64-ab67-8ffe2cccf824.jpg") center / cover no-repeat;
-}
+        button:hover {
+            background: #272727;
+        }
 
-/* затемнение */
-.overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.35);
-}
+        button:active {
+            transform: scale(0.95);
+        }
 
-/* главный центр */
-.wrapper {
-    position: relative;
-    z-index: 2;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+        /* Стиль второго экрана */
+        #style2 {
+            display: none;
+            margin-top: 20px;
+        }
 
-/* блок контента */
-.container {
-    text-align: center;
-    padding: 20px;
-    width: 100%;
-    max-width: 360px;
-}
+        /* Адаптивное изображение */
+        #style2 img {
+            width: 60vw;
+            max-width: 200px;
+            height: 60vw;
+            max-height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 12px #0088cc;
+        }
 
-/* иконка */
-.icon {
-    width: 120px;
-    height: 120px;
-    border-radius: 24px;
-    object-fit: cover;
-    margin-bottom: 22px;
-    box-shadow: 0 0 30px rgba(255,255,255,0.25);
-}
+        /* Telegram кнопка */
+        .telegram-button {
+            margin-top: 20px;
+            padding: 14px 28px;
+            font-size: 18px;
+            background: #0088cc;
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #0088cc;
+        }
 
-/* текст */
-.text {
-    font-size: 18px;
-    line-height: 1.4;
-    margin-bottom: 32px;
-    color: white;
-    text-shadow: 0 0 8px rgba(0,0,0,0.8);
-}
+        .telegram-button:hover {
+            background: #007bb5;
+        }
 
-/* кнопка mirrorsdemo */
-.cancel-btn {
-    background: #ff1744;
-    border: none;
-    color: white;
-    font-size: 18px;
-    padding: 14px 40px;
-    border-radius: 14px;
-    cursor: pointer;
-    box-shadow: 0 0 22px rgba(255, 23, 68, 0.85);
-    transition: transform 0.15s ease;
-}
+        .telegram-button:active {
+            transform: scale(0.95);
+        }
 
-.cancel-btn:active {
-    transform: scale(0.94);
-}
+        /* Адаптация для маленьких экранов */
+        @media (max-width: 480px) {
+            button, .telegram-button {
+                font-size: 16px;
+                padding: 12px 20px;
+            }
 
-/* мобильная адаптация */
-@media (max-width: 480px) {
-    .icon {
-        width: 96px;
-        height: 96px;
-        margin-bottom: 18px;
-    }
-
-    .text {
-        font-size: 16px;
-    }
-
-    .cancel-btn {
-        width: 100%;
-        font-size: 17px;
-        padding: 14px 0;
-    }
-}
-</style>
+            #style2 img {
+                width: 50vw;
+                height: 50vw;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-<div class="overlay"></div>
+    <!-- СТИЛЬ 1 — только кнопка перезагрузить -->
+    <button id="reloadBtn" onclick="start()">Перезагрузить</button>
 
-<div class="wrapper">
-    <div class="container">
+    <!-- Аудио -->
+    <audio id="sound" loop>
+        <source src="sound.mp3" type="audio/mp3">
+    </audio>
 
-        <!-- ИКОНКА -->
-        <img
-            class="icon"
-            src="https://i.ytimg.com/vi/O2QW0pnSqfI/maxresdefault.jpg"
-            alt="MAX">
-
-        <!-- ТЕКСТ -->
-        <div class="text">
-            На ваш телефон скачивается мессенджер МАКС.<br>
-            Чтобы отменить — нажмите кнопку ниже.
-        </div>
-
-        <!-- КНОПКА -->
-        <button id="cancelBtn" class="cancel-btn">
-            Отменить
-        </button>
-
+    <!-- СТИЛЬ 2 -->
+    <div id="style2">
+        <img src="image.jpg" alt="Image"><br>
+        <a href="https://t.me/memtag14" target="_blank">
+            <button class="telegram-button">Telegram</button>
+        </a>
     </div>
-</div>
 
-<script>
-const cancelBtn = document.getElementById("cancelBtn");
+    <script>
+        let audio = document.getElementById("sound");
 
-// Получаем параметр music из URL
-const urlParams = new URLSearchParams(window.location.search);
-const musicUrl = urlParams.get("music");
+        function start() {
+            audio.currentTime = 0;
+            audio.play();
 
-cancelBtn.addEventListener("click", () => {
-    if (!musicUrl) return;
+            // Прячем кнопку
+            document.getElementById("reloadBtn").style.display = "none";
 
-    const audio = new Audio(musicUrl);
-    audio.play().catch(() => {
-        // если не воспроизводится — ничего не делаем
-    });
-});
-</script>
+            // Показываем второй стиль
+            document.getElementById("style2").style.display = "block";
+        }
+    </script>
 
 </body>
 </html>
